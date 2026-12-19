@@ -1,0 +1,52 @@
+/* Finances tab */
+.fin-section{margin-top:24px}
+.fin-list{display:flex;flex-direction:column;gap:8px}
+.fin-row{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;padding:12px 14px;animation:statIn .35s both;transition:border-color .2s}
+.fin-row:hover{border-color:var(--primary)}
+.fr-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fr-main b{word-break:break-word}
+.fr-main small,.fr-amt small{color:var(--text-tertiary);font-size:.76rem;text-transform:capitalize}
+.fr-amt{text-align:right;font-weight:700;display:flex;flex-direction:column}
+.fr-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fr-actions button{padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text-primary);font:inherit;font-size:.78rem;cursor:pointer;transition:border-color .2s}
+.fr-actions button:hover{border-color:var(--primary)}
+.fr-actions .danger{color:var(--danger)}.fr-actions .danger:hover{border-color:var(--danger)}
+.due{display:inline-block;font-size:.74rem;color:var(--text-secondary)}
+.due.warn{color:var(--warning)}.due.bad{color:var(--danger)}
+.stat.warn strong{color:var(--warning)}
+.add-buttons{display:flex;gap:6px;flex-wrap:wrap}
+.add-buttons .btn-secondary,.planner-head .btn-secondary{padding:6px 12px;font-size:.85rem}
+@media(max-width:640px){.fin-row{grid-template-columns:1fr auto}.fr-actions{grid-column:1/-1;justify-content:flex-start}}
+
+/* Statement of account */
+.statement{max-width:680px}
+.st-toolbar{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.st-toolbar label{color:var(--text-secondary);font-size:.9rem}
+.st-toolbar input{padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-primary);font:inherit}
+.st-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.st-rows{max-height:340px;overflow:auto;border-top:1px solid var(--border)}
+.st-row{display:grid;grid-template-columns:56px 1fr auto 96px;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--border);font-size:.9rem}
+.st-desc{display:flex;flex-direction:column;min-width:0}.st-desc small{color:var(--text-tertiary);text-transform:capitalize}
+.st-date{color:var(--text-tertiary)}.st-amt{font-weight:600}.st-run{text-align:right;color:var(--text-secondary)}
+@media(max-width:600px){.st-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.st-row{grid-template-columns:48px 1fr auto}.st-run{display:none}}
+.statement .st-toolbar,.statement .st-summary{padding:0 24px}
+.statement .st-rows{margin:0 24px 24px;padding:0}
+.statement .st-row{padding-left:0;padding-right:0}
+
+/* Ledger and payments */
+.paid-chip{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:9px;background:rgba(52,211,153,.16);color:var(--success);font-size:.78rem;font-weight:600;white-space:nowrap}
+.due.ok{color:var(--success)}
+.st-amt.in{color:var(--success)}
+.pay-for{margin:0 0 16px;font-size:.9rem;color:var(--text-secondary)}
+.fr-actions .paid-chip{cursor:default}
+.fr-main small{text-transform:none}
+
+/* Payment history */
+.hist-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 24px;margin-bottom:18px}
+.hist-row{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border);font-size:.9rem}
+.hist-due{color:var(--text-secondary);font-weight:600}
+.hist-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.hist-text small{color:var(--text-tertiary);font-size:.78rem}
+.hist-badge{align-self:flex-start;padding:2px 10px;border-radius:20px;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.hist-badge.ok{background:rgba(52,211,153,.16);color:var(--success)}.hist-badge.bad{background:rgba(248,113,113,.16);color:var(--danger)}.hist-badge.warn{background:rgba(251,191,36,.16);color:var(--warning)}
+@media(max-width:600px){.hist-summary{grid-template-columns:1fr 1fr 1fr;padding:0 16px}.hist-row{grid-template-columns:54px 1fr auto}}

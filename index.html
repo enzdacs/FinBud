@@ -1,104 +1,208 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FinBud - Smart Expense Tracker</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="theme-color" content="#232d44">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/planner.css">
+    <link rel="stylesheet" href="css/finance.css">
+    <link rel="stylesheet" href="css/reports.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/dialog.css">
+    <link rel="stylesheet" href="css/expense-log.css">
+    <link rel="stylesheet" href="css/price-checker.css">
+    <link rel="stylesheet" href="css/tools.css">
+    <link rel="stylesheet" href="css/states.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/motion.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Landing page -->
+    <div id="landing" class="landing">
+        <div class="lp-progress" id="lpProgress"></div>
+        <header class="lp-nav">
+            <a href="#top" class="lp-brand" data-scroll><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>FinBud</span></a>
+            <nav class="lp-links" aria-label="Page sections">
+                <a href="#about" data-scroll>About</a><a href="#features" data-scroll>Features</a><a href="#how" data-scroll>How it works</a><a href="#tools" data-scroll>Tools</a><a href="#security" data-scroll>Security</a>
+            </nav>
+            <div class="lp-nav-actions"><button type="button" class="lp-btn ghost" data-auth="login">Sign in</button><button type="button" class="lp-btn solid" data-auth="signup">Get started</button></div>
+            <button type="button" class="lp-menu-btn" id="lpMenuBtn" aria-label="Menu" aria-expanded="false" aria-controls="lpMobileNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+            <nav class="lp-mobile-nav" id="lpMobileNav" aria-label="Page sections">
+                <a href="#about" data-scroll>About</a><a href="#features" data-scroll>Features</a><a href="#how" data-scroll>How it works</a><a href="#tools" data-scroll>Tools</a><a href="#security" data-scroll>Security</a>
+            </nav>
+        </header>
+        <main id="top">
+            <section class="lp-hero">
+                <div class="lp-orb o1"></div><div class="lp-orb o2"></div>
+                <div class="lp-hero-text">
+                    <p class="lp-eyebrow">Personal finance tracker</p>
+                    <h1>Plan, track and review your money in one place.</h1>
+                    <p class="lp-lead">FinBud is a web application for budgeting by date, week, month or event, recording expenses, and keeping accounts, income, bills and subscriptions together.</p>
+                    <div class="lp-cta"><button type="button" class="lp-btn solid big" data-auth="signup">Create an account</button><button type="button" class="lp-btn ghost big" data-auth="login">Sign in</button></div>
+                </div>
+                <div class="lp-visual" aria-hidden="true">
+                    <div class="mock">
+                        <div class="mock-bar"><i></i><i></i><i></i><span>Expenses</span></div>
+                        <div class="mock-cards"><div><small>Budget</small><b>₱8,000</b></div><div><small>Remaining</small><b class="g">₱5,966</b></div><div><small>Spent</small><b>₱2,034</b></div></div>
+                        <div class="mock-chart"><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:35%"></i><i style="--h:85%"></i><i style="--h:55%"></i><i style="--h:95%"></i><i style="--h:60%"></i></div>
+                        <div class="mock-row"><span class="dot"></span><em>Groceries</em><b>₱1,850</b></div>
+                        <div class="mock-row"><span class="dot b"></span><em>Transport</em><b>₱95</b></div>
+                        <div class="mock-row"><span class="dot c"></span><em>Lunch</em><b>₱180</b></div>
+                    </div>
+                    <div class="chip c1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Budget per date</div>
+                    <div class="chip c2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/></svg>Bills and income</div>
+                    <div class="chip c3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>PDF and CSV</div>
+                    <p class="lp-sample">Sample data for illustration</p>
+                </div>
+            </section>
+
+            <section id="about" class="lp-section">
+                <div class="lp-wrap lp-two">
+                    <div class="reveal"><h2>About FinBud</h2>
+                        <p>FinBud is a web application for managing personal finances. It brings budgets, expenses, accounts, income, bills and subscriptions into one interface that works on desktop and phone.</p>
+                        <h3 class="lp-sub">Purpose</h3>
+                        <p>To give individuals a single place to plan what they intend to spend, record what they spend, and review the result.</p></div>
+                    <div class="reveal" style="--d:100ms"><h3 class="lp-sub first">Objectives</h3><ul class="lp-list"><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Record expenses against planned budgets.</li><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Show how much of each budget remains.</li><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Keep recurring bills, subscriptions and income visible with their dates.</li><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Summarize spending by week, month and year.</li><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Provide reports that can be downloaded and shared.</li></ul></div>
+                </div>
+            </section>
+
+            <section id="features" class="lp-section alt">
+                <div class="lp-wrap"><h2 class="reveal">Features</h2><p class="lp-intro reveal">What the application includes.</p>
+                    <div class="lp-grid"><article class="lp-card reveal" style="--d:0ms"><span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h3>Budgets for any period</h3><p>Set a budget for a single date, including future dates, or for a week, a month or an event with custom dates.</p></article><article class="lp-card reveal" style="--d:60ms"><span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></span><h3>Expense log</h3><p>Record expenses by category and currency. Open any budget to see its budget, remaining amount, total and full expense history.</p></article><article class="lp-card reveal" style="--d:120ms"><span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><h3>Reusable budgets</h3><p>Reuse a weekly or monthly budget, such as a monthly grocery budget, to tally each period against the same plan.</p></article><article class="lp-card reveal" style="--d:180ms"><span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Spending summary</h3><p>See totals for the week, month or year, the daily average, the biggest and smallest expense and the top category.</p></article><article class="lp-card reveal" style="--d:240ms"><span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></span><h3>Accounts, income and bills</h3><p>Keep bank accounts, e-wallets and cash, salary and pay dates, bills and subscriptions with due dates in one place.</p></article><article class="lp-card reveal" style="--d:300ms"><span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg></span><h3>Reports and exports</h3><p>View analytics for any date range and download a PDF report or CSV files that open in spreadsheet software.</p></article><article class="lp-card reveal" style="--d:360ms"><span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Built-in tools</h3><p>Currency converter, price checker, translator and map navigation are available from the same menu.</p></article><article class="lp-card reveal" style="--d:420ms"><span class="lp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Account security</h3><p>Email verification, strict password rules, Google sign in and per-user data access rules.</p></article></div></div>
+            </section>
+
+            <section id="showcase" class="lp-section alt lp-showcase">
+                <div class="lp-wrap lp-two center">
+                    <div class="reveal"><h2>See it in action</h2><p class="lp-intro">How the pages work together.</p>
+                        <ul class="lp-tabs"><li><button type="button" class="lp-tab active" data-slide="0"><b>Plan</b><span>Set a budget for a date, week, month or event.</span><i></i></button></li><li><button type="button" class="lp-tab" data-slide="1"><b>Log</b><span>Record each expense and how it was paid.</span><i></i></button></li><li><button type="button" class="lp-tab" data-slide="2"><b>Track</b><span>See balances, bills and a statement for every account.</span><i></i></button></li><li><button type="button" class="lp-tab" data-slide="3"><b>Review</b><span>Check summaries and download reports.</span><i></i></button></li></ul></div>
+                    <div class="lp-stage reveal" style="--d:120ms" aria-hidden="true">
+                        <div class="slide active"><div class="ill">
+                            <div class="ill-head"><b>December 2026</b><span class="pill">Monthly Groceries</span></div>
+                            <div class="ill-cal"><i class=""></i><i class=""></i><i class="b"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="b"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="t"></i><i class=""></i><i class=""></i><i class=""></i><i class="b"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="b"></i><i class=""></i><i class=""></i><i class=""></i></div>
+                            <div class="ill-two"><div><small>Budget</small><b>₱8,000</b></div><div><small>Remaining</small><b class="g">₱5,966</b></div></div>
+                            <div class="ill-progress"><i style="--w:26%"></i></div></div></div>
+                        <div class="slide"><div class="ill">
+                            <div class="ill-head"><b>Dec 9 Logs</b><span class="pill">3 expenses</span></div>
+                            <div class="ill-row"><span class="dot"></span><em>Lunch</em><u>Cash</u><b>₱180</b></div>
+                            <div class="ill-row"><span class="dot b"></span><em>Grab</em><u>GCash</u><b>₱95</b></div>
+                            <div class="ill-row"><span class="dot c"></span><em>Groceries</em><u>Credit card</u><b>₱1,850</b></div>
+                            <div class="ill-row"><span class="dot d"></span><em>Netflix</em><u>BDO debit</u><b>₱549</b></div></div></div>
+                        <div class="slide"><div class="ill">
+                            <div class="ill-head"><b>Accounts</b><span class="pill">Statement</span></div>
+                            <div class="ill-three"><div><small>BDO Savings</small><b>₱45,250</b></div><div><small>GCash</small><b>₱625</b></div><div><small>Card owed</small><b class="y">₱1,850</b></div></div>
+                            <div class="ill-row"><em>Meralco</em><u class="ok">Paid on time</u><b>-₱2,500</b></div>
+                            <div class="ill-row"><em>GCash top up</em><u>Deposit</u><b class="g">+₱1,000</b></div>
+                            <div class="ill-row"><em>Salary</em><u class="ok">Received</u><b class="g">+₱30,000</b></div></div></div>
+                        <div class="slide"><div class="ill">
+                            <div class="ill-head"><b>Report preview</b><span class="pill">PDF and CSV</span></div>
+                            <div class="mock-chart ill-chart"><i style="--h:40%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:86%"></i><i style="--h:58%"></i><i style="--h:94%"></i><i style="--h:66%"></i></div>
+                            <div class="ill-lines"><div><span>Food</span><i style="--w:78%"></i></div><div><span>Bills</span><i style="--w:52%"></i></div><div><span>Transport</span><i style="--w:30%"></i></div></div></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="how" class="lp-section">
+                <div class="lp-wrap lp-two center">
+                    <div class="reveal"><h2>How it works</h2><ol class="lp-steps"><li class="lp-step reveal" style="--d:0ms"><span class="lp-num">1</span><div><h3>Create an account</h3><p>Sign up with an email and password or with Google, then verify your email address.</p></div></li><li class="lp-step reveal" style="--d:80ms"><span class="lp-num">2</span><div><h3>Set a budget</h3><p>Choose a date, week, month or event and enter the amount you plan to spend.</p></div></li><li class="lp-step reveal" style="--d:160ms"><span class="lp-num">3</span><div><h3>Log expenses</h3><p>Add expenses as they happen. Each one counts toward the matching budget.</p></div></li><li class="lp-step reveal" style="--d:240ms"><span class="lp-num">4</span><div><h3>Review and export</h3><p>Check the summary and reports, then download a PDF or CSV when needed.</p></div></li></ol></div>
+                    <div class="lp-flow reveal" style="--d:120ms" aria-hidden="true">
+                        <svg viewBox="0 0 360 320" fill="none"><path class="flow-line" d="M60 40 C 60 100, 300 80, 300 140 S 60 200, 60 270" stroke="url(#fg)" stroke-width="3" stroke-dasharray="6 8"/><defs><linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2dd4a7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs>
+                        <g class="fn"><circle cx="60" cy="40" r="26"/><text x="60" y="46" text-anchor="middle">1</text></g><g class="fn"><circle cx="300" cy="140" r="26"/><text x="300" y="146" text-anchor="middle">2</text></g><g class="fn"><circle cx="60" cy="270" r="26"/><text x="60" y="276" text-anchor="middle">3</text></g></svg>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tools" class="lp-section alt">
+                <div class="lp-wrap"><h2 class="reveal">Built-in tools</h2><p class="lp-intro reveal">Available from the same menu as the finance pages.</p>
+                    <div class="lp-tools"><div class="lp-tool reveal" style="--d:0ms"><h3>Currency converter</h3><p>Convert amounts between currencies using current exchange rates.</p></div><div class="lp-tool reveal" style="--d:70ms"><h3>Price checker</h3><p>Estimate the typical price of an item from its name or a photo, with links to live listings.</p></div><div class="lp-tool reveal" style="--d:140ms"><h3>Translator</h3><p>Translate short text between languages.</p></div><div class="lp-tool reveal" style="--d:210ms"><h3>Map navigation</h3><p>Search places and get routes on a map.</p></div></div></div>
+            </section>
+
+            <section id="security" class="lp-section">
+                <div class="lp-wrap lp-two center">
+                    <div class="lp-shield reveal" aria-hidden="true"><svg viewBox="0 0 200 220" fill="none"><path class="sh" d="M100 12L24 42v62c0 52 34 86 76 104 42-18 76-52 76-104V42z" stroke="url(#sg)" stroke-width="4"/><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2dd4a7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect x="72" y="92" width="56" height="44" rx="8" fill="#2dd4a7" opacity=".9"/><path d="M82 92V78a18 18 0 0 1 36 0v14" stroke="#2dd4a7" stroke-width="5"/></svg></div>
+                    <div class="reveal" style="--d:100ms"><h2>Security and privacy</h2><p>How access to an account and its data is controlled.</p><ul class="lp-list"><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Email verification before access</li><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Passwords of 12 or more characters with upper and lower case letters, a number and a symbol</li><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Optional sign in with Google</li><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Database rules that let each signed-in user read and write only their own data</li><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>HTTPS and browser security headers</li><li><span class="lp-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>Account and data deletion from the Settings page</li></ul></div>
+                </div>
+            </section>
+
+            <section class="lp-final reveal"><div class="lp-wrap"><h2>Start using FinBud</h2><p>Create an account to set your first budget.</p>
+                <div class="lp-cta center"><button type="button" class="lp-btn solid big" data-auth="signup">Create an account</button><button type="button" class="lp-btn ghost big" data-auth="login">Sign in</button></div></div></section>
+        </main>
+        <footer class="lp-footer"><div class="lp-wrap">
+            <div class="lp-foot-top"><a href="#top" class="lp-brand" data-scroll><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>FinBud</span></a>
+                </div>
+            <p class="lp-copy">&copy; <span id="lpYear">2026</span> Lorenzo Gabriel D. Dacanay. All rights reserved.</p></div></footer>
+    <div id="lpMotion" class="lp-motion" hidden><span>Animations are reduced because your device asks for reduced motion.</span><button type="button" id="lpMotionOn">Turn on animations</button><button type="button" id="lpMotionClose" aria-label="Dismiss">&times;</button></div>
+    <button type="button" id="lpTop" class="lp-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </div>
+
     <!-- Auth Container -->
-    <div id="authContainer" class="auth-container">
-        <div class="auth-card">
-            <div class="auth-header">
-                <div class="logo">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                    <span>FinBud</span>
+    <div id="authContainer" class="auth-container" style="display:none">
+        <div class="auth-bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+        <div class="auth-shell">
+            <aside class="auth-brand">
+                <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>FinBud</span></div>
+                <h1>Know where every peso goes.</h1>
+                <p>Daily budgets, bills, subscriptions and savings in one private place.</p>
+                <div class="brand-card">
+                    <span class="bc-label">Remaining this week</span>
+                    <strong class="bc-amount" data-count="12480">₱0</strong>
+                    <div class="bc-bars"><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:95%"></i><i style="--h:70%"></i></div>
                 </div>
-                <p class="auth-subtitle">Track expenses, manage money smarter</p>
+            </aside>
+            <div class="auth-card">
+                <a href="#" id="authHome" class="auth-home">&larr; Back to home</a>
+                <div class="logo logo-mobile"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>FinBud</span></div>
+                <div id="authNotice" class="auth-notice" role="status" aria-live="polite"></div>
+
+                <form id="loginForm" class="auth-form" novalidate>
+                    <h2>Welcome back</h2>
+                    <p class="auth-sub">Sign in to your tracker</p>
+                    <div class="input-group"><label for="loginEmail">Email</label><input type="email" id="loginEmail" required placeholder="you@email.com" autocomplete="email"></div>
+                    <div class="input-group"><label for="loginPassword">Password</label><div class="password-input-wrapper"><input type="password" id="loginPassword" required placeholder="••••••••••••" autocomplete="current-password"><button type="button" class="password-toggle" data-target="loginPassword" aria-label="Show or hide password"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off-icon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div></div>
+                    <a href="#" id="showReset" class="auth-link-small">Forgot password?</a>
+                    <button type="submit" class="btn-primary btn-auth"><span>Sign in</span></button>
+                    <div class="auth-divider"><span>or</span></div><button type="button" class="btn-google" data-google><svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span></button>
+                    <p class="auth-switch">New here? <a href="#" id="showSignup">Create an account</a></p>
+                </form>
+
+                <form id="signupForm" class="auth-form" style="display:none" novalidate>
+                    <h2>Create account</h2>
+                    <p class="auth-sub">We will email you a link to verify your address</p>
+                    <div class="signup-grid"><div class="input-group"><label for="signupName">Full name</label><input type="text" id="signupName" required placeholder="Juan Dela Cruz" autocomplete="name" maxlength="60"></div><div class="input-group"><label for="signupEmail">Email</label><input type="email" id="signupEmail" required placeholder="you@email.com" autocomplete="email"></div><div class="input-group"><label for="signupPassword">Password</label><div class="password-input-wrapper"><input type="password" id="signupPassword" required placeholder="••••••••••••" autocomplete="new-password"><button type="button" class="password-toggle" data-target="signupPassword" aria-label="Show or hide password"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off-icon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div></div><div class="input-group"><label for="signupConfirmPassword">Confirm password</label><div class="password-input-wrapper"><input type="password" id="signupConfirmPassword" required placeholder="••••••••••••" autocomplete="new-password"><button type="button" class="password-toggle" data-target="signupConfirmPassword" aria-label="Show or hide password"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off-icon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div></div></div>
+                    <div class="pw-meter"><div class="pw-meter-bar" id="pwMeterBar"></div></div>
+                    <ul class="pw-rules" id="pwRules"><li data-rule="len">At least 12 characters</li><li data-rule="upper">An uppercase letter</li><li data-rule="lower">A lowercase letter</li><li data-rule="digit">A number</li><li data-rule="symbol">A symbol (!@#$...)</li><li data-rule="safe">No spaces, name or email inside</li></ul>
+                    <button type="submit" class="btn-primary btn-auth"><span>Create account</span></button>
+                    <div class="auth-divider"><span>or</span></div><button type="button" class="btn-google" data-google><svg viewBox="0 0 48 48" width="18" height="18"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.1 1.4-4.9 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span>Continue with Google</span></button>
+                    <p class="auth-switch">Already registered? <a href="#" id="showLogin">Sign in</a></p>
+                </form>
+
+                <form id="resetForm" class="auth-form" style="display:none" novalidate>
+                    <h2>Reset password</h2>
+                    <p class="auth-sub">We will send a reset link if the account exists</p>
+                    <div class="input-group"><label for="resetEmail">Email</label><input type="email" id="resetEmail" required placeholder="you@email.com" autocomplete="email"></div>
+                    <button type="submit" class="btn-primary btn-auth"><span>Send reset link</span></button>
+                    <p class="auth-switch"><a href="#" id="backToLogin">Back to sign in</a></p>
+                </form>
+
+                <div id="verifyPanel" class="auth-form verify-panel" style="display:none">
+                    <div class="verify-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg></div>
+                    <h2>Verify your email</h2>
+                    <p class="auth-sub">We sent a link to <strong id="verifyEmail"></strong>. Open it, then come back here.</p>
+                    <button type="button" id="verifiedBtn" class="btn-primary btn-auth"><span>I have verified</span></button>
+                    <button type="button" id="resendBtn" class="btn-secondary btn-auth">Resend email</button>
+                    <p class="auth-switch"><a href="#" id="verifySignOut">Use a different account</a></p>
+                </div>
             </div>
-
-            <!-- Login Form -->
-            <form id="loginForm" class="auth-form">
-                <h2>Welcome Back</h2>
-                <div class="input-group">
-                    <label for="loginEmail">Email</label>
-                    <input type="email" id="loginEmail" required placeholder="your@email.com">
-                </div>
-                <div class="input-group">
-                    <label for="loginPassword">Password</label>
-                    <div class="password-input-wrapper">
-                        <input type="password" id="loginPassword" required placeholder="••••••••">
-                        <button type="button" class="password-toggle" data-target="loginPassword">
-                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                            <svg class="eye-off-icon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                                <line x1="1" y1="1" x2="23" y2="23"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                <button type="submit" class="btn-primary">Sign In</button>
-                <p class="auth-switch">Don't have an account? <a href="#" id="showSignup">Sign up</a></p>
-            </form>
-
-            <!-- Signup Form -->
-            <form id="signupForm" class="auth-form" style="display: none;">
-                <h2>Create Account</h2>
-                <div class="input-group">
-                    <label for="signupName">Full Name</label>
-                    <input type="text" id="signupName" required placeholder="John Doe">
-                </div>
-                <div class="input-group">
-                    <label for="signupEmail">Email</label>
-                    <input type="email" id="signupEmail" required placeholder="your@email.com">
-                </div>
-                <div class="input-group">
-                    <label for="signupPassword">Password</label>
-                    <div class="password-input-wrapper">
-                        <input type="password" id="signupPassword" required placeholder="••••••••" minlength="6">
-                        <button type="button" class="password-toggle" data-target="signupPassword">
-                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                            <svg class="eye-off-icon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                                <line x1="1" y1="1" x2="23" y2="23"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                <div class="input-group">
-                    <label for="signupConfirmPassword">Confirm Password</label>
-                    <div class="password-input-wrapper">
-                        <input type="password" id="signupConfirmPassword" required placeholder="••••••••" minlength="6">
-                        <button type="button" class="password-toggle" data-target="signupConfirmPassword">
-                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                <circle cx="12" cy="12" r="3"/>
-                            </svg>
-                            <svg class="eye-off-icon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                                <line x1="1" y1="1" x2="23" y2="23"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-                <button type="submit" class="btn-primary">Create Account</button>
-                <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Sign in</a></p>
-            </form>
         </div>
     </div>
 
@@ -119,11 +223,7 @@
                 </svg>
                 <span id="headerTitle">Expenses</span>
             </div>
-            <div class="header-actions">
-                <button id="userGreeting" class="user-greeting-btn" title="Manage Account">
-                    <span class="gear-icon">⚙️</span>
-                </button>
-            </div>
+            <div class="header-actions"></div>
         </header>
 
         <!-- Sidebar Menu -->
@@ -139,6 +239,21 @@
                         <line x1="2" y1="9" x2="22" y2="9"/>
                     </svg>
                     <span>Expenses</span>
+                </a></li>
+                <li><a href="#" data-tab="finances" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/>
+                        <path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/>
+                        <path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>
+                    </svg>
+                    <span>Finances</span>
+                </a></li>
+            <li><a href="#" data-tab="reports" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 3v18h18"/>
+                        <path d="M7 15l4-4 3 3 5-6"/>
+                    </svg>
+                    <span>Reports</span>
                 </a></li>
                 <li><a href="#" data-tab="converter" class="nav-link">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -168,15 +283,15 @@
                     </svg>
                     <span>Map Navigation</span>
                 </a></li>
+            <li><a href="#" id="userGreeting" data-tab="settings" class="nav-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span>Settings</span>
+                </a></li>
             </ul>
             <div class="sidebar-footer">
-                <div class="theme-toggle">
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="themeToggle">
-                        <span class="toggle-slider"></span>
-                    </label>
-                    <span>Dark Mode</span>
-                </div>
                 <button id="logoutBtn" class="btn-logout">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
@@ -192,7 +307,34 @@
         <main class="main-content">
             <!-- Expenses Tab -->
             <div id="expensesTab" class="tab-content active">
-                <div class="summary-cards">
+
+                <div id="expenseLog">
+                    <section class="spend-summary">
+                        <div class="planner-head">
+                            <h3>Spending summary</h3>
+                            <div class="period-chips"><button type="button" data-period="week">Week</button><button type="button" data-period="month">Month</button><button type="button" data-period="year">Year</button></div>
+                        </div>
+                        <div class="sum-toolbar">
+                            <div class="sum-nav">
+                                <button type="button" id="sumPrev" aria-label="Previous period">&lsaquo;</button>
+                                <span id="summaryRange" class="summary-range"></span>
+                                <button type="button" id="sumNext" aria-label="Next period">&rsaquo;</button>
+                                <button type="button" id="sumToday">Today</button>
+                            </div>
+                            <input type="search" id="sumSearch" maxlength="60" placeholder="Search name, category or payment" aria-label="Search expenses">
+                        </div>
+                        <div id="summaryGrid" class="summary-grid"></div>
+                        <div id="categoryBars"></div>
+                    </section>
+                    <section class="log-section">
+                        <div class="planner-head"><h3>Budgets and logs</h3><div class="head-actions"><button type="button" id="logAddExpense" class="btn-primary">+ Add Expense</button><button type="button" id="logNewBudget" class="btn-secondary">+ New budget</button></div></div>
+                        <div id="logList" class="log-list"></div>
+                    </section>
+                </div>
+
+                <div id="expenseDetail" hidden>
+                    <button type="button" class="back-btn" id="detailBack">&larr; Back to Log</button>
+                    <div class="summary-cards">
                     <div class="summary-card budget-card">
                         <div class="budget-header-row">
                             <h3>Budget</h3>
@@ -266,12 +408,121 @@
                 <div class="expenses-list" id="expensesList">
                     <p class="empty-state">No expenses yet. Add your first expense to get started!</p>
                 </div>
+                </div>
+
+                <div id="planDetail" hidden>
+                    <button type="button" class="back-btn" id="planBack">&larr; Back to Log</button>
+                    <div id="planDetailBody"></div>
+                </div>
+            </div>
+
+            <!-- Finances Tab -->
+            <div id="financesTab" class="tab-content">
+                <div id="finOverview" class="summary-grid"></div>
+                <section class="fin-section">
+                    <div class="planner-head"><h3>Bank accounts and cash</h3><button type="button" class="btn-secondary" data-add="account">+ Add account</button></div>
+                    <div id="accountsList" class="fin-list"></div>
+                </section>
+                <section class="fin-section">
+                    <div class="planner-head"><h3>Income and salary</h3><button type="button" class="btn-secondary" data-add="income">+ Add income</button></div>
+                    <div id="incomeList" class="fin-list"></div>
+                </section>
+                <section class="fin-section">
+                    <div class="planner-head"><h3>Bills and subscriptions</h3><div class="add-buttons"><button type="button" class="btn-secondary" data-add="bill">+ Bill</button><button type="button" class="btn-secondary" data-add="subscription">+ Subscription</button></div></div>
+                    <div id="billsList" class="fin-list"></div>
+                </section>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reportsTab" class="tab-content">
+                <div class="rep-filter">
+                    <div class="rep-controls">
+                        <select id="repPreset"><option value="month">This month</option><option value="lastMonth">Last month</option><option value="last30">Last 30 days</option><option value="year">This year</option><option value="custom">Custom range</option></select>
+                        <input type="date" id="repFrom" aria-label="From"><span class="rep-to">to</span><input type="date" id="repTo" aria-label="To">
+                    </div>
+                    <button type="button" id="repPreview" class="btn-primary rep-preview-btn">Preview and export</button>
+                </div>
+                <div id="repKpis" class="summary-grid"></div>
+                <div class="rep-grid">
+                    <section class="rep-card"><h3>Spending by category</h3><div id="repCats"></div></section>
+                    <section class="rep-card"><h3>Spending over time</h3><div id="repTrend" class="trend"></div></section>
+                    <section class="rep-card"><h3>Average by weekday</h3><div id="repWeekday" class="trend"></div></section>
+                    <section class="rep-card"><h3>Top 5 expenses</h3><ul id="repTop"></ul></section>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settingsTab" class="tab-content">
+                <div class="settings-layout">
+                    <nav class="settings-nav" aria-label="Settings sections">
+                        <button type="button" class="settings-link active" data-section="profile">Profile</button>
+                        <button type="button" class="settings-link" data-section="email">Email</button>
+                        <button type="button" class="settings-link" data-section="password">Password</button>
+                        <button type="button" class="settings-link" data-section="display">Display</button>
+                        <button type="button" class="settings-link danger" data-section="delete">Delete account</button>
+                    </nav>
+                    <div class="settings-body">
+                        <section class="settings-panel active" data-panel="profile">
+                            <h2>Profile</h2>
+                            <p class="settings-desc">Your name as it appears in FinBud.</p>
+                            <div class="settings-fact"><span>Signed in with</span><b id="stProvider"></b></div>
+                            <form id="stProfileForm">
+                                <div class="input-group"><label for="stName">Name</label><input type="text" id="stName" maxlength="60" required autocomplete="name"></div>
+                                <button type="submit" class="settings-btn">Save changes</button>
+                            </form>
+                        </section>
+                        <section class="settings-panel" data-panel="email">
+                            <h2>Email</h2>
+                            <p class="settings-desc">We send a verification link to the new address. Your email changes after you open it.</p>
+                            <div class="settings-fact"><span>Current email</span><b id="stEmailShown"></b></div>
+                            <div class="settings-fact"><span>Status</span><b><span id="stVerified" class="st-badge"></span></b></div>
+                            <div class="settings-note" data-google-only hidden>You signed in with Google, so this is managed in your Google account.</div>
+                            <form id="stEmailForm" data-needs-password>
+                                <div class="input-group"><label for="stNewEmail">New email</label><input type="email" id="stNewEmail" required autocomplete="email"></div>
+                                <div class="input-group" ><label for="stEmailPw">Current password</label><div class="password-input-wrapper"><input type="password" id="stEmailPw" required autocomplete="current-password"><button type="button" class="password-toggle" data-target="stEmailPw" aria-label="Show or hide password"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off-icon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div></div>
+                                <button type="submit" class="settings-btn">Send verification link</button>
+                            </form>
+                        </section>
+                        <section class="settings-panel" data-panel="password">
+                            <h2>Password</h2>
+                            <p class="settings-desc">Use at least 12 characters with upper and lower case letters, a number and a symbol.</p>
+                            <div class="settings-note" data-google-only hidden>You signed in with Google, so this is managed in your Google account.</div>
+                            <form id="stPasswordForm" data-needs-password>
+                                <div class="input-group" ><label for="stCurPw">Current password</label><div class="password-input-wrapper"><input type="password" id="stCurPw" required autocomplete="current-password"><button type="button" class="password-toggle" data-target="stCurPw" aria-label="Show or hide password"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off-icon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div></div>
+                                <div class="input-group" ><label for="stNewPw">New password</label><div class="password-input-wrapper"><input type="password" id="stNewPw" required autocomplete="new-password"><button type="button" class="password-toggle" data-target="stNewPw" aria-label="Show or hide password"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off-icon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div></div>
+                                <div class="st-meter"><div id="stPwBar"></div></div>
+                                <ul class="st-rules" id="stPwRules"><li data-rule="len">At least 12 characters</li><li data-rule="upper">An uppercase letter</li><li data-rule="lower">A lowercase letter</li><li data-rule="digit">A number</li><li data-rule="symbol">A symbol (!@#$...)</li><li data-rule="safe">No spaces, name or email inside</li></ul>
+                                <div class="input-group" ><label for="stNewPw2">Confirm new password</label><div class="password-input-wrapper"><input type="password" id="stNewPw2" required autocomplete="new-password"><button type="button" class="password-toggle" data-target="stNewPw2" aria-label="Show or hide password"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off-icon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div></div>
+                                <button type="submit" class="settings-btn">Update password</button>
+                            </form>
+                        </section>
+                        <section class="settings-panel" data-panel="display">
+                            <h2>Display</h2>
+                            <p class="settings-desc">Choose how much motion the app uses. "Match my device" follows your system setting for reduced motion.</p>
+                            <div class="input-group"><label for="stMotion">Animations</label>
+                                <select id="stMotion"><option value="auto">Match my device</option><option value="full">Always on</option><option value="reduced">Reduced</option></select></div>
+                        </section>
+                        <section class="settings-panel" data-panel="delete">
+                            <h2>Delete account</h2>
+                            <p class="settings-desc">This permanently deletes the following and cannot be undone.</p>
+                            <ul class="st-list"><li>All expenses and daily budgets</li><li>Budget plans</li><li>Accounts, income, bills and subscriptions</li><li>Your FinBud login</li></ul>
+                            <div class="settings-fact"><span>Account</span><b id="stEmailShown2"></b></div>
+                            <form id="stDeleteForm">
+                                <div class="input-group" data-needs-password><label for="stDelPw">Confirm with your password</label><div class="password-input-wrapper"><input type="password" id="stDelPw" required autocomplete="current-password"><button type="button" class="password-toggle" data-target="stDelPw" aria-label="Show or hide password"><svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off-icon" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button></div></div>
+                                <div class="settings-note" data-google-only hidden style="margin-bottom:18px">You will be asked to confirm with Google.</div>
+                                <label class="st-check"><input type="checkbox" id="stDelConfirm"><span>I understand this is permanent.</span></label>
+                                <button type="submit" class="settings-btn danger">Delete my account</button>
+                            </form>
+                        </section>
+                    </div>
+                </div>
             </div>
 
             <!-- Currency Converter Tab -->
             <div id="converterTab" class="tab-content">
                 <div class="converter-container">
                     <h2>Currency Converter</h2>
+                    <p class="tab-description">Convert amounts between currencies using current exchange rates.</p>
                     <div class="converter-card">
                         <div class="currency-input">
                             <label>From</label>
@@ -329,61 +580,23 @@
             </div>
 
             <!-- Price Checker Tab -->
-            <div id="priceCheckerTab" class="tab-content">
-                <div class="price-checker-container">
-                    <h2>International Price Checker</h2>
-                    <p class="tab-description">Check if item prices are fair across different countries</p>
-                    
-                    <div class="price-checker-card">
-                        <div class="input-group">
-                            <label for="itemName">Item Name</label>
-                            <input type="text" id="itemName" placeholder="e.g., iPhone 15 Pro, Nike Air Max">
+            <div id="price-checkerTab" class="tab-content">
+                <div class="price-checker-container pc-wrap">
+                    <h2>Price Checker</h2>
+                    <p class="tab-description">Search for an item or add a photo to see its estimated price and where to find it.</p>
+                    <div class="pc-form">
+                        <div class="full"><label for="pcItem">Item</label><input type="text" id="pcItem" maxlength="120" placeholder="e.g., Logitech MX Master 3S, Nike Air Max 90" autocomplete="off"></div>
+                        <div class="full pc-photo-row">
+                            <label class="pc-photo-btn" for="pcPhoto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg><span>Add a photo</span></label>
+                            <input type="file" id="pcPhoto" accept="image/*">
+                            <div id="pcPhotoPreview" hidden><img id="pcPhotoImg" alt="Selected item"><button type="button" class="pc-remove" id="pcPhotoRemove">Remove</button></div>
                         </div>
-
-                        <div class="input-group">
-                            <label for="itemPrice">Price in Country</label>
-                            <div class="price-input-group">
-                                <input type="number" id="itemPrice" placeholder="0.00" min="0" step="0.01">
-                                <select id="priceCountry" class="country-select">
-                                    <option value="PH">Philippines (PHP)</option>
-                                    <option value="US">United States (USD)</option>
-                                    <option value="GB">United Kingdom (GBP)</option>
-                                    <option value="JP">Japan (JPY)</option>
-                                    <option value="SG">Singapore (SGD)</option>
-                                    <option value="AU">Australia (AUD)</option>
-                                    <option value="CA">Canada (CAD)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <button id="checkPriceBtn" class="btn-primary">Check Price</button>
-
-                        <div id="priceResults" class="price-results" style="display: none;">
-                            <div class="price-verdict">
-                                <div class="verdict-badge" id="verdictBadge"></div>
-                                <h3 id="verdictText"></h3>
-                            </div>
-                            <div class="price-details">
-                                <div class="price-row">
-                                    <span>Price in original currency:</span>
-                                    <strong id="originalPrice"></strong>
-                                </div>
-                                <div class="price-row">
-                                    <span>Converted to PHP:</span>
-                                    <strong id="convertedPrice"></strong>
-                                </div>
-                                <div class="price-row">
-                                    <span>Market average (PHP):</span>
-                                    <strong id="marketAverage"></strong>
-                                </div>
-                                <div class="price-row highlight">
-                                    <span>Difference:</span>
-                                    <strong id="priceDifference"></strong>
-                                </div>
-                            </div>
-                            <div class="price-analysis" id="priceAnalysis"></div>
-                        </div>
+                        <div><label for="pcCountry">Country</label><select id="pcCountry"><option value="PH">Philippines (PHP)</option><option value="US">United States (USD)</option><option value="GB">United Kingdom (GBP)</option><option value="JP">Japan (JPY)</option><option value="SG">Singapore (SGD)</option><option value="AU">Australia (AUD)</option><option value="CA">Canada (CAD)</option><option value="KR">South Korea (KRW)</option><option value="AE">United Arab Emirates (AED)</option><option value="DE">Germany (EUR)</option><option value="FR">France (EUR)</option></select></div>
+                        <div><label for="pcSeen">Price you saw (optional)</label><input type="number" id="pcSeen" min="0" step="0.01" placeholder="0.00"></div>
+                        <div class="full pc-actions"><span class="pc-usage" id="pcUsage"></span><button type="button" id="pcCheck" class="btn-primary">Check price</button></div>
                     </div>
+                    <p class="pc-privacy">Your search text and photo are sent to Google's Gemini API to create the estimate. Do not include personal information in photos.</p>
+                    <div id="pcResult" aria-live="polite"></div>
                 </div>
             </div>
 
@@ -594,6 +807,15 @@
                     </select>
                 </div>
                 <div class="input-group">
+                    <label for="expensePayMethod">Paid with</label>
+                    <select id="expensePayMethod"><option value="cash" selected>Cash</option><option value="ewallet">E-wallet</option><option value="debit">Debit card</option><option value="credit">Credit card</option></select>
+                </div>
+                <div class="input-group" id="expensePayDetail" hidden>
+                    <label for="expensePayAccount" id="expensePayLabel">Which one?</label>
+                    <select id="expensePayAccount"></select>
+                    <input type="text" id="expensePayOther" maxlength="40" placeholder="Name, for example GCash or BDO Visa" hidden>
+                </div>
+                <div class="input-group">
                     <label for="expenseDate">Date</label>
                     <input type="datetime-local" id="expenseDate" required>
                 </div>
@@ -636,6 +858,10 @@
                 <div class="detail-row">
                     <span class="detail-label">Date:</span>
                     <span class="detail-value" id="viewExpenseDate"></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Paid with:</span>
+                    <span class="detail-value" id="viewExpensePay"></span>
                 </div>
                 <div class="detail-row">
                     <span class="detail-label">Notes:</span>
@@ -705,6 +931,15 @@
                     </select>
                 </div>
                 <div class="input-group">
+                    <label for="editExpensePayMethod">Paid with</label>
+                    <select id="editExpensePayMethod"><option value="cash" selected>Cash</option><option value="ewallet">E-wallet</option><option value="debit">Debit card</option><option value="credit">Credit card</option></select>
+                </div>
+                <div class="input-group" id="editExpensePayDetail" hidden>
+                    <label for="editExpensePayAccount" id="editExpensePayLabel">Which one?</label>
+                    <select id="editExpensePayAccount"></select>
+                    <input type="text" id="editExpensePayOther" maxlength="40" placeholder="Name, for example GCash or BDO Visa" hidden>
+                </div>
+                <div class="input-group">
                     <label for="editExpenseDate">Date & Time</label>
                     <input type="datetime-local" id="editExpenseDate" required>
                 </div>
@@ -721,6 +956,112 @@
     </div>
 
     <!-- Budget Modal -->
+    <div id="repModal" class="modal">
+        <div class="modal-content report-preview">
+            <div class="modal-header"><h2>Report preview</h2><button class="close-modal" id="closeRep" type="button">&times;</button></div>
+            <div class="rep-tabs" role="tablist">
+                <button type="button" class="rep-tab active" data-tab="pdf">PDF report</button>
+                <button type="button" class="rep-tab" data-tab="csv">Expenses CSV</button>
+                <button type="button" class="rep-tab" data-tab="fin">Finances CSV</button>
+            </div>
+            <p id="repMeta" class="rep-meta"></p>
+            <div id="repPreviewBody" class="rep-body"></div>
+            <div class="modal-actions"><button type="button" id="cancelRep" class="btn-secondary">Close</button><button type="button" id="repDownload" class="btn-primary">Download PDF</button></div>
+        </div>
+    </div>
+
+    <div id="depModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2 id="depTitle">Add funds</h2><button class="close-modal" id="closeDep" type="button">&times;</button></div>
+            <form id="depForm">
+                <div class="input-group"><label for="depAmount">Amount</label><input type="number" id="depAmount" required min="0.01" step="0.01"></div>
+                <div class="input-group"><label for="depDate">Date</label><input type="date" id="depDate" required></div>
+                <div class="input-group"><label for="depNote">Note (optional)</label><input type="text" id="depNote" maxlength="60"></div>
+                <div class="modal-actions"><button type="button" id="cancelDep" class="btn-secondary">Cancel</button><button type="submit" class="btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="payModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2 id="payTitle">Mark as paid</h2><button class="close-modal" id="closePay" type="button">&times;</button></div>
+            <form id="payForm">
+                <p class="pay-for" id="payFor"></p>
+                <div class="input-group"><label for="payDate" id="payDateLabel">Paid on</label><input type="date" id="payDate" required></div>
+                <div class="input-group"><label for="payAmount">Amount</label><input type="number" id="payAmount" required min="0.01" step="0.01"></div>
+                <div id="payBillFields">
+                    <div class="input-group">
+                        <label for="billPayMethod">Paid with</label>
+                        <select id="billPayMethod"><option value="cash" selected>Cash</option><option value="ewallet">E-wallet</option><option value="debit">Debit card</option><option value="credit">Credit card</option></select>
+                    </div>
+                    <div class="input-group" id="billPayDetail" hidden>
+                        <label for="billPayAccount" id="billPayLabel">Which one?</label>
+                        <select id="billPayAccount"></select>
+                        <input type="text" id="billPayOther" maxlength="40" placeholder="Name, for example GCash or BDO Visa" hidden>
+                    </div>
+                </div>
+                <div class="input-group" id="payIncomeRow" hidden><label for="payInto">Deposited to</label><select id="payInto"></select></div>
+                <div class="modal-actions"><button type="button" id="cancelPay" class="btn-secondary">Cancel</button><button type="submit" class="btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="historyModal" class="modal">
+        <div class="modal-content statement">
+            <div class="modal-header"><h2 id="histTitle">History</h2><button class="close-modal" id="closeHist" type="button">&times;</button></div>
+            <div id="histSummary" class="hist-summary"></div>
+            <div id="histRows" class="st-rows"></div>
+        </div>
+    </div>
+
+    <div id="statementModal" class="modal">
+        <div class="modal-content statement">
+            <div class="modal-header"><h2 id="stTitle">Statement</h2><button class="close-modal" id="closeStatement" type="button">&times;</button></div>
+            <div class="st-toolbar"><label for="stMonth">Month</label><input type="month" id="stMonth"></div>
+            <div id="stSummary" class="st-summary"></div>
+            <div id="stRows" class="st-rows"></div>
+        </div>
+    </div>
+
+    <div id="finModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2 id="finModalTitle">Add</h2><button class="close-modal" id="closeFin" type="button">&times;</button></div>
+            <form id="finForm">
+                <div class="input-group"><label for="finName" id="finNameLabel">Name</label><input type="text" id="finName" required maxlength="60" placeholder="e.g., BDO Savings, Salary, Meralco, Netflix"></div>
+                <div class="input-group" id="finInstRow"><label for="finInstitution">Bank or e-wallet</label><select id="finInstitution"></select></div>
+                <div class="input-group" id="finAccountRow"><label for="finAccountType">Account type</label><select id="finAccountType"><option value="bank">Bank account</option><option value="savings">Savings</option><option value="e-wallet">E-wallet</option><option value="cash">Cash</option><option value="credit">Credit card</option></select></div>
+                <div class="input-group"><label for="finAmount" id="finAmountLabel">Amount</label><input type="number" id="finAmount" required step="0.01"></div>
+                <div class="input-group"><label for="finCurrency">Currency</label><select id="finCurrency"><option value="PHP">PHP</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="JPY">JPY</option><option value="KRW">KRW</option><option value="SGD">SGD</option></select></div>
+                <div class="input-group" id="finLimitRow" style="display:none"><label for="finLimit">Credit limit (optional)</label><input type="number" id="finLimit" min="0" step="0.01"></div>
+                <div class="input-group" id="finFreqRow"><label for="finFrequency">How often</label><select id="finFrequency"></select></div>
+                <div class="input-group" id="finDateRow"><label for="finNextDate" id="finDateLabel">Next date</label><input type="date" id="finNextDate"></div>
+                <div class="modal-actions"><button type="button" id="cancelFin" class="btn-secondary">Cancel</button><button type="submit" class="btn-primary">Save</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div id="planModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>New budget</h2>
+                <button class="close-modal" id="closePlan" type="button">&times;</button>
+            </div>
+            <form id="planForm">
+                <div class="input-group"><label for="planName">Name</label><input type="text" id="planName" required maxlength="60" placeholder="e.g., Monthly Groceries, Baguio Trip"></div>
+                <div class="input-group"><label for="planType">Type</label><select id="planType"><option value="day">Single date</option><option value="week">Weekly (reusable)</option><option value="month">Monthly (reusable)</option><option value="event">Event or custom dates</option></select></div>
+                <div class="input-group"><label for="planStart" id="planStartLabel">Start date</label><input type="date" id="planStart" required></div>
+                <div class="input-group" id="planEndRow"><label for="planEnd">End date</label><input type="date" id="planEnd" required></div>
+                <div class="input-group"><label for="planAmount">Budget amount</label><input type="number" id="planAmount" required step="0.01" min="0.01"></div>
+                <div class="input-group"><label for="planCurrency">Currency</label><select id="planCurrency"><option value="PHP">PHP - Philippine Peso</option><option value="USD">USD - US Dollar</option><option value="EUR">EUR - Euro</option><option value="GBP">GBP - British Pound</option><option value="JPY">JPY - Japanese Yen</option><option value="KRW">KRW - South Korean Won</option><option value="SGD">SGD - Singapore Dollar</option></select></div>
+                <div class="input-group" id="planCatRow"><label for="planCategory">Count expenses from</label><select id="planCategory"><option value="">All categories</option><option value="food">Food</option><option value="transport">Transport</option><option value="shopping">Shopping</option><option value="bills">Bills</option><option value="entertainment">Entertainment</option><option value="health">Health</option><option value="education">Education</option><option value="other">Other</option></select></div>
+                <div class="modal-actions">
+                    <button type="button" id="cancelPlan" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save plan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <div id="budgetModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
@@ -775,181 +1116,15 @@
     </div>
 
     <!-- Manage Account Modal -->
-    <div id="manageAccountModal" class="modal">
-        <div class="modal-content manage-account-modal">
-            <div class="modal-header">
-                <h2>Manage Account</h2>
-                <button class="close-modal" id="closeManageAccount">&times;</button>
-            </div>
-            <div class="account-tabs">
-                <button class="account-tab active" data-account-tab="username" title="Username">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                        <circle cx="12" cy="7" r="4"/>
-                    </svg>
-                    <span class="tab-text">Username</span>
-                </button>
-                <button class="account-tab" data-account-tab="email" title="Email">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                        <polyline points="22,6 12,13 2,6"/>
-                    </svg>
-                    <span class="tab-text">Email</span>
-                </button>
-                <button class="account-tab" data-account-tab="password" title="Password">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                    </svg>
-                    <span class="tab-text">Password</span>
-                </button>
-                <button class="account-tab danger-tab" data-account-tab="danger" title="Danger Zone">
-                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-                        <line x1="12" y1="9" x2="12" y2="13"/>
-                        <line x1="12" y1="17" x2="12.01" y2="17"/>
-                    </svg>
-                    <span class="tab-text">Danger Zone</span>
-                </button>
-            </div>
-            
-            <!-- Username Tab -->
-            <div id="usernameTab" class="account-tab-content active">
-                <form id="updateUsernameForm">
-                    <div class="input-group">
-                        <label for="newUsername">New Username</label>
-                        <input type="text" id="newUsername" required placeholder="Enter new username">
-                    </div>
-                    <button type="submit" class="btn-primary">Update Username</button>
-                </form>
-            </div>
-            
-            <!-- Email Tab -->
-            <div id="emailTab" class="account-tab-content">
-                <form id="updateEmailForm">
-                    <div class="input-group">
-                        <label for="newEmail">New Email</label>
-                        <input type="email" id="newEmail" required placeholder="your@email.com">
-                        <small class="current-info">Current: <span id="currentEmailDisplay"></span></small>
-                    </div>
-                    <div class="input-group">
-                        <label for="emailPassword">Current Password</label>
-                        <div class="password-input-wrapper">
-                            <input type="password" id="emailPassword" required placeholder="Enter your password">
-                            <button type="button" class="password-toggle" data-target="emailPassword">
-                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                </svg>
-                                <svg class="eye-off-icon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                                    <line x1="1" y1="1" x2="23" y2="23"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-primary">Update Email</button>
-                </form>
-            </div>
-            
-            <!-- Password Tab -->
-            <div id="passwordTab" class="account-tab-content">
-                <form id="updatePasswordForm">
-                    <div class="input-group">
-                        <label for="currentPassword">Current Password</label>
-                        <div class="password-input-wrapper">
-                            <input type="password" id="currentPassword" required placeholder="Enter current password">
-                            <button type="button" class="password-toggle" data-target="currentPassword">
-                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                </svg>
-                                <svg class="eye-off-icon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                                    <line x1="1" y1="1" x2="23" y2="23"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label for="newPassword">New Password</label>
-                        <div class="password-input-wrapper">
-                            <input type="password" id="newPassword" required placeholder="Enter new password" minlength="6">
-                            <button type="button" class="password-toggle" data-target="newPassword">
-                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                </svg>
-                                <svg class="eye-off-icon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                                    <line x1="1" y1="1" x2="23" y2="23"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="input-group">
-                        <label for="confirmNewPassword">Confirm New Password</label>
-                        <div class="password-input-wrapper">
-                            <input type="password" id="confirmNewPassword" required placeholder="Confirm new password" minlength="6">
-                            <button type="button" class="password-toggle" data-target="confirmNewPassword">
-                                <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                    <circle cx="12" cy="12" r="3"/>
-                                </svg>
-                                <svg class="eye-off-icon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                                    <line x1="1" y1="1" x2="23" y2="23"/>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-primary">Update Password</button>
-                </form>
-            </div>
-            
-            <!-- Danger Zone Tab -->
-            <div id="dangerTab" class="account-tab-content">
-                <div class="danger-zone">
-                    <h3>Delete Account</h3>
-                    <p class="danger-warning">
-                        ⚠️ Warning: This action cannot be undone. Deleting your account will permanently remove all your data, including expenses, budgets, and settings.
-                    </p>
-                    <form id="deleteAccountForm">
-                        <div class="input-group">
-                            <label for="deletePassword">Enter your password to confirm</label>
-                            <div class="password-input-wrapper">
-                                <input type="password" id="deletePassword" required placeholder="Enter your password">
-                                <button type="button" class="password-toggle" data-target="deletePassword">
-                                    <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                                        <circle cx="12" cy="12" r="3"/>
-                                    </svg>
-                                    <svg class="eye-off-icon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
-                                        <line x1="1" y1="1" x2="23" y2="23"/>
-                                    </svg>
-                                </button>
-                            </div>
-                        </div>
-                        <div class="input-group">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="confirmDelete" required>
-                                <span>I understand that this action is permanent and cannot be undone</span>
-                            </label>
-                        </div>
-                        <button type="submit" class="btn-danger">Delete My Account</button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification -->
+        <!-- Toast Notification -->
     <div id="toast" class="toast"></div>
 
     <!-- Leaflet JS -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
     <!-- Firebase SDK -->
-    <script type="module" src="script.js"></script>
+    <script type="module" src="js/landing.js"></script>
+    <script type="module" src="js/pwa.js"></script>
+    <script type="module" src="js/auth.js"></script>
+    <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,24 @@
+/* Loading, empty, error and offline states */
+.net-banner{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:2500;max-width:min(580px,calc(100% - 32px));padding:12px 18px;border-radius:14px;background:#33290f;border:1px solid #fbbf24;color:#fde68a;font-size:.86rem;line-height:1.45;box-shadow:0 14px 34px rgba(0,0,0,.4);animation:viewIn .3s both}
+.net-banner[hidden]{display:none}
+.skel-card{height:86px;padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:12px;background:var(--bg-primary);border:1px solid var(--border)}
+.skel-card i,.skel-lines i,.skel-box,.skel-amt{display:block;border-radius:8px;background:linear-gradient(90deg,var(--bg-tertiary),var(--bg-secondary),var(--bg-tertiary));background-size:200% 100%;animation:pcShimmer 1.2s linear infinite}
+.skel-card i:first-child{height:10px;width:45%}.skel-card i:last-child{height:20px;width:70%}
+.skel-row{display:flex;align-items:center;gap:16px;padding:16px 20px;margin-bottom:12px;border-radius:16px;background:var(--bg-primary);border:1px solid var(--border)}
+.skel-box{flex:0 0 52px;height:52px;border-radius:14px}
+.skel-lines{flex:1;display:flex;flex-direction:column;gap:10px}
+.skel-lines i{height:12px;width:60%}.skel-lines i+i{width:38%}
+.skel-amt{width:84px;height:20px}
+.state-card{display:flex;flex-direction:column;align-items:center;gap:8px;padding:36px 24px;text-align:center;border-radius:16px;background:var(--bg-primary);border:1px dashed var(--border)}
+.state-card h4{margin:0;font-size:1.05rem}
+.state-card p{margin:0;max-width:400px;color:var(--text-secondary);font-size:.9rem;line-height:1.5}
+.state-ico{display:grid;place-items:center;width:52px;height:52px;margin-bottom:4px;border-radius:50%;background:rgba(59,130,246,.14);color:var(--primary)}
+.state-ico svg{width:26px;height:26px}
+.state-card.error{border-style:solid;border-color:rgba(248,113,113,.4)}
+.state-card.error .state-ico{background:rgba(248,113,113,.14);color:var(--danger)}
+.state-btn{height:42px;margin-top:10px;padding:0 22px;border:0;border-radius:12px;background:var(--primary);color:#fff;font:inherit;font-weight:600;cursor:pointer;transition:filter .2s}
+.state-btn:hover{filter:brightness(1.1)}
+
+/* Inline form errors */
+.field-msg{margin:6px 0 0;font-size:.78rem;line-height:1.4;color:var(--danger,#f87171)}
+.has-error input,.has-error select,.has-error textarea,input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--danger,#f87171)!important;box-shadow:0 0 0 3px rgba(248,113,113,.15)}

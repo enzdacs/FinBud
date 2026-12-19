@@ -1,50 +1,28 @@
-exports.handler = async (event, context) => {
-  if (event.httpMethod !== 'GET') {
-    return {
-      statusCode: 405,
-      body: JSON.stringify({ error: 'Method not allowed' })
-    };
-  }
+const { json, guard } = require('./lib/auth');
+
+const MODES = ['drive', 'walk', 'bicycle', 'transit', 'truck', 'motorcycle', 'scooter'];
+const POINT = '-?\\d{1,3}(?:\\.\\d+)?,-?\\d{1,3}(?:\\.\\d+)?';
+const WAYPOINTS = new RegExp(`^${POINT}(?:\\|${POINT}){1,9}$`);
+
+exports.handler = async (event) => {
+  const { error } = await guard(event);
+  if (error) return error;
 
   const { waypoints, mode } = event.queryStringParameters || {};
-  
-  if (!waypoints) {
-    return {
-      statusCode: 400,
-      body: JSON.stringify({ error: 'Missing waypoints parameter' })
-    };
+  const transportMode = mode || 'drive';
+  if (!waypoints || !WAYPOINTS.test(waypoints)) {
+    return json(400, { error: 'Invalid waypoints' });
+  }
+  if (!MODES.includes(transportMode)) {
+    return json(400, { error: 'Invalid mode' });
   }
 
   try {
-    const GEOAPIFY_API_KEY = process.env.GEOAPIFY_API_KEY;
-    
-    if (!GEOAPIFY_API_KEY) {
-      return {
-        statusCode: 500,
-        body: JSON.stringify({ error: 'API key not configured' })
-      };
-    }
-
-    const transportMode = mode || 'drive';
-    
     const response = await fetch(
-      `https://api.geoapify.com/v1/routing?waypoints=${waypoints}&mode=${transportMode}&apiKey=${GEOAPIFY_API_KEY}`
+      `https://api.geoapify.com/v1/routing?waypoints=${encodeURIComponent(waypoints)}&mode=${transportMode}&apiKey=${process.env.GEOAPIFY_API_KEY}`
     );
-    
-    const data = await response.json();
-    
-    return {
-      statusCode: response.status,
-      headers: {
-        'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*'
-      },
-      body: JSON.stringify(data)
-    };
-  } catch (error) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: 'Failed to get route' })
-    };
+    return json(response.ok ? 200 : response.status, await response.json());
+  } catch (e) {
+    return json(500, { error: 'Failed to get route' });
   }
 };

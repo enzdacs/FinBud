@@ -1,0 +1,19 @@
+/* Spending summary */
+.planner-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.planner-head h3{font-size:1rem;color:var(--text-secondary);font-weight:600}
+.spend-summary{margin-top:28px}
+.period-chips{display:flex;gap:6px}
+.period-chips button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.summary-range{color:var(--text-tertiary);font-size:.85rem}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 16px}
+.stat{background:var(--bg-primary);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px;animation:statIn .4s both}
+.stat span{font-size:.78rem;color:var(--text-tertiary)}
+.stat strong{font-size:1.05rem;word-break:break-word}
+.stat small{display:block;font-weight:400;color:var(--text-secondary);font-size:.78rem}
+.stat.good strong{color:var(--success)}.stat.bad strong{color:var(--danger)}
+@keyframes statIn{from{opacity:0;transform:translateY(8px)}}
+.cat-row{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;margin-bottom:8px;font-size:.85rem;text-transform:capitalize}
+.cat-track{height:8px;border-radius:8px;background:var(--bg-tertiary);overflow:hidden}
+.cat-track i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--secondary));border-radius:8px}
+@media(max-width:600px){.cat-row{grid-template-columns:90px 1fr auto}}
+

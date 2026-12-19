@@ -1,0 +1,46 @@
+/* Motion: shared transitions and animations. Loaded last so it can refine earlier styles. */
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+
+/* Screens: landing, sign in and the app */
+.screen-in{animation:screenIn .5s var(--ease) both}
+.screen-out{animation:screenOut .23s ease both;pointer-events:none}
+@keyframes screenIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes screenOut{to{opacity:0;transform:scale(.99)}}
+
+/* Pages (menu tabs) */
+.tab-content.active{animation:pageIn .38s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#headerTitle.swap{animation:titleSwap .35s var(--ease)}
+@keyframes titleSwap{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tab-content.entering :is(.summary-card,.stat,.log-row,.fin-row,.rep-card,.pc-form,.settings-nav,.settings-body){animation:itemIn .5s var(--ease) both}
+.tab-content.entering :is(.summary-card,.stat,.log-row,.fin-row,.rep-card,.pc-form,.settings-nav,.settings-body):nth-child(2){animation-delay:55ms}
+.tab-content.entering :is(.summary-card,.stat,.log-row,.fin-row,.rep-card,.pc-form,.settings-nav,.settings-body):nth-child(3){animation-delay:110ms}
+.tab-content.entering :is(.summary-card,.stat,.log-row,.fin-row,.rep-card,.pc-form,.settings-nav,.settings-body):nth-child(4){animation-delay:165ms}
+.tab-content.entering :is(.summary-card,.stat,.log-row,.fin-row,.rep-card,.pc-form,.settings-nav,.settings-body):nth-child(5){animation-delay:220ms}
+.tab-content.entering :is(.summary-card,.stat,.log-row,.fin-row,.rep-card,.pc-form,.settings-nav,.settings-body):nth-child(6){animation-delay:275ms}
+.tab-content.entering :is(.summary-card,.stat,.log-row,.fin-row,.rep-card,.pc-form,.settings-nav,.settings-body):nth-child(7){animation-delay:330ms}
+.tab-content.entering :is(.summary-card,.stat,.log-row,.fin-row,.rep-card,.pc-form,.settings-nav,.settings-body):nth-child(8){animation-delay:385ms}
+.tab-content.entering :is(.summary-card,.stat,.log-row,.fin-row,.rep-card,.pc-form,.settings-nav,.settings-body):nth-child(9){animation-delay:440ms}
+@keyframes itemIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Windows and toasts: smooth ease, no overshoot */
+.modal.active .modal-content{animation:modalIn .3s var(--ease) both}
+@keyframes modalIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.toast{transition:top .35s var(--ease)}
+
+/* Interactions */
+button:not(:disabled):active{transform:scale(.98)}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.summary-card{transition:transform .25s var(--ease),box-shadow .25s}
+.summary-card:hover{transform:translateY(-3px)}
+
+@media(prefers-reduced-motion:reduce){
+  html:not([data-motion="full"]) *,html:not([data-motion="full"]) *::before,html:not([data-motion="full"]) *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+html[data-motion="reduced"] *,html[data-motion="reduced"] *::before,html[data-motion="reduced"] *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+/* Menu: never show a horizontal scrollbar */
+.sidebar{overflow-x:hidden}
+.sidebar .nav-menu{overflow-x:hidden;scrollbar-width:none}
+.sidebar .nav-menu::-webkit-scrollbar{display:none}
+.nav-link{transition:background .25s,color .25s}

@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Only a signed-in user with a verified email can touch data, and only documents they own.
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function owns(data) {
+      return verified() && data.userId == request.auth.uid;
+    }
+    function optText(d, key, max) {
+      return !(key in d) || (d[key] is string && d[key].size() <= max);
+    }
+
+    // Expenses
+    function validExpense(d) {
+      return d.keys().hasOnly(['userId', 'name', 'amount', 'currency', 'category', 'date', 'notes', 'createdAt', 'updatedAt', 'payMethod', 'payAccountId', 'payAccount'])
+        && d.amount is number && d.amount >= 0 && d.amount < 1000000000000
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.currency is string && d.currency.size() == 3
+        && d.category is string && d.category.size() <= 40
+        && d.date is timestamp
+        && optText(d, 'notes', 500)
+        && (!('payMethod' in d) || d.payMethod in ['cash', 'ewallet', 'debit', 'credit'])
+        && optText(d, 'payAccountId', 40)
+        && optText(d, 'payAccount', 60);
+    }
+    match /expenses/{id} {
+      allow read, delete: if owns(resource.data);
+      allow create: if owns(request.resource.data) && validExpense(request.resource.data);
+      allow update: if owns(resource.data) && owns(request.resource.data) && validExpense(request.resource.data);
+    }
+
+    // Daily budgets
+    function validBudget(d) {
+      return d.keys().hasOnly(['userId', 'date', 'amount', 'currency', 'name', 'createdAt', 'updatedAt'])
+        && d.amount is number && d.amount >= 0 && d.amount < 1000000000000
+        && d.date is string && d.date.size() == 10
+        && d.currency is string && d.currency.size() == 3
+        && optText(d, 'name', 60);
+    }
+    match /budgets/{id} {
+      allow read, delete: if owns(resource.data);
+      allow create: if owns(request.resource.data) && validBudget(request.resource.data);
+      allow update: if owns(resource.data) && owns(request.resource.data) && validBudget(request.resource.data);
+    }
+
+    // Budgets for a week, month or event
+    function validPlan(d) {
+      return d.keys().hasOnly(['userId', 'name', 'amount', 'currency', 'category', 'type', 'startDate', 'endDate', 'createdAt'])
+        && d.amount is number && d.amount > 0 && d.amount < 1000000000000
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.currency is string && d.currency.size() == 3
+        && optText(d, 'category', 40)
+        && d.type in ['week', 'month', 'event']
+        && d.startDate is string && d.startDate.size() == 10
+        && d.endDate is string && d.endDate.size() == 10 && d.endDate >= d.startDate;
+    }
+    match /budgetPlans/{id} {
+      allow read, delete: if owns(resource.data);
+      allow create: if owns(request.resource.data) && validPlan(request.resource.data);
+      allow update: if owns(resource.data) && owns(request.resource.data) && validPlan(request.resource.data);
+    }
+
+    // Accounts, income, bills, subscriptions and the deposits and payments that move balances
+    function validFinance(d) {
+      return d.keys().hasOnly(['userId', 'kind', 'name', 'amount', 'currency', 'createdAt', 'updatedAt', 'accountType', 'institution', 'creditLimit', 'balanceAt',
+                               'frequency', 'nextDate', 'type', 'adjustment', 'billId', 'dueDate', 'date', 'accountId', 'payMethod', 'payAccount'])
+        && d.kind in ['account', 'income', 'bill', 'subscription', 'transaction']
+        && d.amount is number && d.amount > -1000000000000 && d.amount < 1000000000000
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 60
+        && d.currency is string && d.currency.size() == 3
+        && (!('accountType' in d) || d.accountType in ['bank', 'savings', 'e-wallet', 'cash', 'credit'])
+        && (!('frequency' in d) || d.frequency in ['monthly', 'weekly', 'yearly', 'semimonthly'])
+        && (!('type' in d) || d.type in ['deposit', 'income', 'bill', 'withdrawal'])
+        && (d.kind != 'transaction' || ('type' in d && 'accountId' in d && 'date' in d))
+        && (!('creditLimit' in d) || (d.creditLimit is number && d.creditLimit >= 0))
+        && (!('payMethod' in d) || d.payMethod in ['', 'cash', 'ewallet', 'debit', 'credit'])
+        && optText(d, 'institution', 40) && optText(d, 'balanceAt', 40) && optText(d, 'nextDate', 10) && optText(d, 'date', 10) && optText(d, 'dueDate', 10)
+        && optText(d, 'accountId', 40) && optText(d, 'billId', 40) && optText(d, 'payAccount', 60);
+    }
+    match /finances/{id} {
+      allow read, delete: if owns(resource.data);
+      allow create: if owns(request.resource.data) && validFinance(request.resource.data);
+      allow update: if owns(resource.data) && owns(request.resource.data) && validFinance(request.resource.data);
+    }
+
+    // Everything else is denied by default.
+  }
+}

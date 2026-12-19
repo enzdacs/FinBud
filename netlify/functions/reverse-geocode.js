@@ -1,48 +1,21 @@
-exports.handler = async (event, context) => {
-  if (event.httpMethod !== 'GET') {
-    return {
-      statusCode: 405,
-      body: JSON.stringify({ error: 'Method not allowed' })
-    };
-  }
+const { json, guard } = require('./lib/auth');
+
+exports.handler = async (event) => {
+  const { error } = await guard(event);
+  if (error) return error;
 
   const { lat, lon } = event.queryStringParameters || {};
-  
-  if (!lat || !lon) {
-    return {
-      statusCode: 400,
-      body: JSON.stringify({ error: 'Missing lat or lon parameter' })
-    };
+  const la = Number(lat), lo = Number(lon);
+  if (!lat || !lon || !Number.isFinite(la) || !Number.isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180) {
+    return json(400, { error: 'Invalid lat or lon' });
   }
 
   try {
-    const GEOAPIFY_API_KEY = process.env.GEOAPIFY_API_KEY;
-    
-    if (!GEOAPIFY_API_KEY) {
-      return {
-        statusCode: 500,
-        body: JSON.stringify({ error: 'API key not configured' })
-      };
-    }
-
     const response = await fetch(
-      `https://api.geoapify.com/v1/geocode/reverse?lat=${lat}&lon=${lon}&apiKey=${GEOAPIFY_API_KEY}`
+      `https://api.geoapify.com/v1/geocode/reverse?lat=${la}&lon=${lo}&apiKey=${process.env.GEOAPIFY_API_KEY}`
     );
-    
-    const data = await response.json();
-    
-    return {
-      statusCode: 200,
-      headers: {
-        'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*'
-      },
-      body: JSON.stringify(data)
-    };
-  } catch (error) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ error: 'Failed to reverse geocode' })
-    };
+    return json(response.ok ? 200 : 502, await response.json());
+  } catch (e) {
+    return json(500, { error: 'Failed to reverse geocode' });
   }
 };

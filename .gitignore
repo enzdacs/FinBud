@@ -13,3 +13,10 @@ Thumbs.db
 
 # Local development
 *.local
+
+# Local Firebase config fallback (Live Server)
+js/firebase-config.local.js
+
+# Other environment files
+.env.*
+!.env.example

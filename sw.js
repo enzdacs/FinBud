@@ -1,6 +1,6 @@
 // FinBud service worker. It keeps the app screens available offline after the first visit.
 // Change the version below with each release so old caches are removed.
-const CACHE = 'finbud-v2.0';
+const CACHE = 'finbud-v2.1';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/index.html'])).then(() => self.skipWaiting()));
